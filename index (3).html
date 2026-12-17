@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Buddy — Ethical Pet Adoption & Rehoming Platform</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        peach: {
+                            50: '#FFF7ED',
+                            100: '#FFEDD5',
+                            200: '#FED7AA',
+                        },
+                        brand: {
+                            400: '#FB923C',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-peach-50 text-slate-800 antialiased selection:bg-orange-200 selection:text-orange-900">
+
+    <!-- ==================== STICKY TOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-3">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 text-white flex items-center justify-center shadow-md shadow-orange-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-paw text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">Find Your <span class="text-brand-500">Buddy</span></span>
+                            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-orange-100 text-brand-700 px-2 py-0.5 rounded-full">Adopt</span>
+                        </div>
+                        <span class="hidden md:block text-xs text-slate-500 -mt-0.5 font-medium">Ethical Rehoming & Shelter Network</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#pets-section" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Browse Pets</a>
+                    <a href="#how-it-works" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Legal & Care Standards</a>
+                    <a href="#adoption-section" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Adopt Form</a>
+                </nav>
+
+                <!-- Action Buttons: + Add Pet & Login / User Profile -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- + Add Pet Button -->
+                    <button 
+                        id="nav-add-pet-btn" 
+                        type="button"
+                        class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+                    >
+                        <i class="fa-solid fa-plus text-sm"></i>
+                        <span>Add Pet</span>
+                    </button>
+
+                    <!-- Auth Button (Shown when logged out) -->
+                    <button 
+                        id="nav-login-btn" 
+                        type="button"
+                        class="inline-flex items-center gap-2 bg-orange-50 hover:bg-orange-100 text-brand-700 border border-orange-200 font-bold text-xs sm:text-sm px-4 py-2.5 sm:py-3 rounded-xl transition-all cursor-pointer"
+                    >
+                        <i class="fa-regular fa-user"></i>
+                        <span>Login / Sign In</span>
+                    </button>
+
+                    <!-- Logged-in User Pill (Hidden until logged in) -->
+                    <div id="nav-user-badge" class="hidden items-center gap-2 bg-slate-900 text-white pl-3 pr-2 py-1.5 rounded-xl shadow-sm">
+                        <div class="w-7 h-7 rounded-lg bg-brand-500 text-white font-bold text-xs flex items-center justify-center" id="nav-user-avatar">U</div>
+                        <div class="hidden sm:block text-left pr-1">
+                            <p id="nav-user-name" class="text-xs font-bold leading-tight">User</p>
+                            <p id="nav-user-role" class="text-[10px] text-orange-300 leading-tight">Lister</p>
+                        </div>
+                        <button id="nav-logout-btn" type="button" title="Sign Out" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer">
+                            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-orange-500 via-brand-600 to-amber-600 text-white py-12 sm:py-16">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-300/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-bold uppercase tracking-wider mb-5">
+                        <i class="fa-solid fa-shield-heart text-amber-200"></i>
+                        <span>Verified Owners • Legal & Vet Certified Listings</span>
+                    </div>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-tight mb-5">
+                        Give a Loving Pet Their <span class="text-amber-200">Second Forever Home.</span>
+                    </h1>
+                    <p class="text-orange-50 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Browse verified profiles of <strong>Dogs, Cats, Love Birds, Parrots, Cockatiels, Rabbits, and Hamsters</strong>. Click any pet’s photo to watch their video, inspect vaccination certificates, diet plans, and connect directly with their caregiver.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#pets-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-brand-700 hover:bg-orange-50 font-extrabold text-sm px-7 py-4 rounded-2xl shadow-lg transition-all">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Explore All Pets</span>
+                        </a>
+                        <button id="hero-list-pet-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900/90 hover:bg-slate-900 text-white font-bold text-sm px-7 py-4 rounded-2xl border border-white/15 shadow-lg transition-all cursor-pointer">
+                            <i class="fa-solid fa-circle-plus text-orange-400"></i>
+                            <span>List a Pet for Adoption</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Feature Highlight Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-5 sm:p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-200">Interactive Pet Profiles</span>
+                            <span class="bg-white text-brand-600 text-xs font-extrabold px-3 py-1 rounded-full">7 Species</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-left">
+                            <div class="bg-white/95 text-slate-800 p-3.5 rounded-2xl shadow-sm">
+                                <i class="fa-solid fa-video text-brand-500 text-lg mb-1.5"></i>
+                                <p class="font-display font-bold text-sm">Photo + Video View</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Click any pet image to watch live clips</p>
+                            </div>
+                            <div class="bg-white/95 text-slate-800 p-3.5 rounded-2xl shadow-sm">
+                                <i class="fa-solid fa-file-medical text-emerald-600 text-lg mb-1.5"></i>
+                                <p class="font-display font-bold text-sm">Vet & Legal Docs</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Vaccination, diet & ownership proof</p>
+                            </div>
+                            <div class="bg-white/95 text-slate-800 p-3.5 rounded-2xl shadow-sm">
+                                <i class="fa-solid fa-bowl-food text-amber-500 text-lg mb-1.5"></i>
+                                <p class="font-display font-bold text-sm">Full Care Guide</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Food quantity, weight & training</p>
+                            </div>
+                            <div class="bg-white/95 text-slate-800 p-3.5 rounded-2xl shadow-sm">
+                                <i class="fa-solid fa-address-card text-sky-600 text-lg mb-1.5"></i>
+                                <p class="font-display font-bold text-sm">Direct Owner Info</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Verified phone, email & city details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATEGORY PILLS & FILTER BAR ==================== -->
+    <main id="pets-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Quick Category Filter Pills -->
+        <div class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Browse Pets by Category</h2>
+                <span id="results-count" class="text-xs sm:text-sm font-bold text-brand-700 bg-orange-100 px-3.5 py-1.5 rounded-full">Showing 12 pets</span>
+            </div>
+            <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar">
+                <button type="button" data-cat="all" class="cat-pill active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-white shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-border-all mr-1.5"></i>All Pets
+                </button>
+                <button type="button" data-cat="Dog" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer">
+                    <i class="fa-solid fa-dog text-brand-500 mr-1.5"></i>Dogs
+                </button>
+                <button type="button" data-cat="Cat" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer">
+                    <i class="fa-solid fa-cat text-brand-500 mr-1.5"></i>Cats
+                </button>
+                <button type="button" data-cat="Love Bird" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer">
+                    <i class="fa-solid fa-dove text-brand-500 mr-1.5"></i>Love Birds
+                </button>
+                <button type="button" data-cat="Parrot" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer">
+                    <i class="fa-solid fa-feather-pointed text-brand-500 mr-1.5"></i>Parrots
+                </button>
+                <button type="button" data-cat="Cockatiel" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer">
+                    <i class="fa-solid fa-crow text-brand-500 mr-1.5"></i>Cockatiels (Cocktails)
+                </button>
+                <button type="button" data-cat="Rabbit" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer">
+                    <i class="fa-solid fa-carrot text-brand-500 mr-1.5"></i>Rabbits
+                </button>
+                <button type="button" data-cat="Hamster" class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer">
+                    <i class="fa-solid fa-otter text-brand-500 mr-1.5"></i>Hamsters
+                </button>
+            </div>
+        </div>
+
+        <!-- Secondary Filter Controls (Dropdowns + Search) -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-orange-100 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                <div class="md:col-span-4">
+                    <label for="filter-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Species / Category</label>
+                    <select id="filter-type" class="w-full bg-peach-50 border border-orange-200 text-slate-800 text-sm font-semibold rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="all">All 7 Categories</option>
+                        <option value="Dog">Dogs</option>
+                        <option value="Cat">Cats</option>
+                        <option value="Love Bird">Love Birds</option>
+                        <option value="Parrot">Parrots</option>
+                        <option value="Cockatiel">Cockatiels (Cocktails)</option>
+                        <option value="Rabbit">Rabbits</option>
+                        <option value="Hamster">Hamsters</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-3">
+                    <label for="filter-age" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Age Stage</label>
+                    <select id="filter-age" class="w-full bg-peach-50 border border-orange-200 text-slate-800 text-sm font-semibold rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="all">All Ages</option>
+                        <option value="Baby/Young">Baby / Young</option>
+                        <option value="Adult">Adult</option>
+                        <option value="Senior">Senior</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-5 flex gap-2">
+                    <div class="flex-1">
+                        <label for="filter-search" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Search Name, Breed, Color or City</label>
+                        <input 
+                            type="text" 
+                            id="filter-search" 
+                            placeholder="Try 'Cockatiel', 'Golden', 'Coimbatore', 'White'..." 
+                            class="w-full bg-peach-50 border border-orange-200 text-slate-800 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                        >
+                    </div>
+                    <button id="reset-filters-btn" type="button" class="self-end bg-orange-100 hover:bg-orange-200 text-brand-700 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+            <p class="mt-3 text-xs text-slate-500 flex items-center gap-1.5">
+                <i class="fa-solid fa-hand-pointer text-brand-500"></i>
+                <span><strong>Tip:</strong> Click on any pet's image to open their full profile modal with video, diet chart, certificates & owner contact info!</span>
+            </p>
+        </div>
+
+        <!-- Pet Profiles Grid -->
+        <div id="pets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Dynamically populated via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center bg-white rounded-3xl border border-orange-100 p-12 my-6 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-orange-100 text-brand-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">No pets matched your filter</h3>
+            <p class="text-slate-600 text-sm max-w-md mx-auto mb-6">Reset your filters to view all available dogs, cats, birds, rabbits, and hamsters.</p>
+            <button id="empty-reset-btn" type="button" class="bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm px-6 py-3 rounded-xl transition cursor-pointer">
+                Show All Pets
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== LEGAL & ETHICAL REHOMING BANNER ==================== -->
+    <section id="how-it-works" class="bg-orange-100/70 border-y border-orange-200/80 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Barket-Inspired Ethical Standards</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">100% Transparent Pet Rehoming</h2>
+                </div>
+                <button id="banner-add-pet-btn" type="button" class="self-start md:self-auto inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Rehome Your Pet Safely</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-orange-100 shadow-xs">
+                    <div class="w-11 h-11 rounded-xl bg-orange-100 text-brand-600 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Wildlife & Legal Compliance</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Every bird and exotic pet listing verifies captive-bred legal status under wildlife protection guidelines—no illegal wild-caught species permitted.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-orange-100 shadow-xs">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-syringe"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Vaccination & Health Certificates</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Listers declare immunization records, deworming dates, weight, and vet fitness certificates so adopters know their pet's full health history.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-orange-100 shadow-xs">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Complete Care & Diet Handoff</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Detailed food style, daily quantity, training level, and maintenance routines ensure a stress-free transition for the pet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADOPTION APPLICATION FORM SECTION ==================== -->
+    <section id="adoption-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-white rounded-3xl shadow-xl border border-orange-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white px-6 sm:px-10 py-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-400 mb-1">Adopter Screening</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Submit an Adoption Request</h2>
+                        <p class="text-slate-300 text-sm mt-1">Select your desired pet and fill out your household details below.</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500 flex items-center justify-center text-white text-xl shrink-0">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+
+            <form id="adoption-form" novalidate class="p-6 sm:p-10 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Select Pet -->
+                    <div>
+                        <label for="pet-select" class="block text-sm font-bold text-slate-800 mb-2">
+                            Pet You Wish to Adopt <span class="text-brand-600">*</span>
+                        </label>
+                        <select id="pet-select" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="">-- Choose a Pet --</option>
+                        </select>
+                        <p id="error-pet-select" class="hidden text-xs font-semibold text-red-600 mt-1.5">Please select a pet from the list.</p>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div>
+                        <label for="full-name" class="block text-sm font-bold text-slate-800 mb-2">
+                            Adopter Full Name <span class="text-brand-600">*</span>
+                        </label>
+                        <input type="text" id="full-name" placeholder="e.g., Karthik Subramanian" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <p id="error-full-name" class="hidden text-xs font-semibold text-red-600 mt-1.5">Enter your full name (at least 3 characters).</p>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-bold text-slate-800 mb-2">
+                            Email Address <span class="text-brand-600">*</span>
+                        </label>
+                        <input type="email" id="email" placeholder="e.g., karthik@example.com" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <p id="error-email" class="hidden text-xs font-semibold text-red-600 mt-1.5">Please enter a valid email address.</p>
+                    </div>
+
+                    <!-- 10-Digit Phone -->
+                    <div>
+                        <label for="phone" class="block text-sm font-bold text-slate-800 mb-2">
+                            Phone Number (10 Digits) <span class="text-brand-600">*</span>
+                        </label>
+                        <input type="tel" id="phone" maxlength="10" placeholder="e.g., 9876543210" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <p id="error-phone" class="hidden text-xs font-semibold text-red-600 mt-1.5">Enter a valid 10-digit mobile number.</p>
+                    </div>
+
+                    <!-- City -->
+                    <div>
+                        <label for="adopter-city" class="block text-sm font-bold text-slate-800 mb-2">
+                            Your City <span class="text-brand-600">*</span>
+                        </label>
+                        <input type="text" id="adopter-city" placeholder="e.g., Coimbatore, Bengaluru, Chennai" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <p id="error-adopter-city" class="hidden text-xs font-semibold text-red-600 mt-1.5">Please enter your city.</p>
+                    </div>
+
+                    <!-- Home Type -->
+                    <div>
+                        <label for="home-type" class="block text-sm font-bold text-slate-800 mb-2">
+                            Residence Type <span class="text-brand-600">*</span>
+                        </label>
+                        <select id="home-type" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="">-- Select Home Type --</option>
+                            <option value="Pet-Friendly Apartment">Pet-Friendly Apartment</option>
+                            <option value="Independent House">Independent House</option>
+                            <option value="Villa with Enclosed Yard">Villa with Enclosed Yard</option>
+                        </select>
+                        <p id="error-home-type" class="hidden text-xs font-semibold text-red-600 mt-1.5">Please select your residence type.</p>
+                    </div>
+                </div>
+
+                <!-- Reason -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="reason" class="block text-sm font-bold text-slate-800">
+                            Care Plan & Reason for Adoption <span class="text-brand-600">*</span>
+                        </label>
+                        <span id="char-counter" class="text-xs text-slate-400 font-medium">0 / 20 min chars</span>
+                    </div>
+                    <textarea id="reason" rows="3" placeholder="Share your experience with pets, daily schedule, and how you will care for this companion..." class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    <p id="error-reason" class="hidden text-xs font-semibold text-red-600 mt-1.5">Please enter at least 20 characters.</p>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-lock text-emerald-600 mr-1"></i> Direct connection with verified pet owner upon submission.</p>
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm px-8 py-4 rounded-2xl shadow-lg shadow-orange-500/25 transition cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Adoption Form</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 1. FULL PET PROFILE & VIDEO MODAL (CLICK PET IMAGE) ==================== -->
+    <div id="pet-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-orange-100 my-auto max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-brand-500 to-brand-600 text-white shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="detail-category-badge" class="bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Dog</span>
+                    <h3 id="detail-pet-name" class="font-display font-extrabold text-xl sm:text-2xl">Pet Name</h3>
+                </div>
+                <button id="close-detail-modal" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Scrollable Content -->
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-6">
+                <!-- Media Section: High-Res Image + Interactive Video Side-by-Side -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Pet Photo -->
+                    <div class="relative rounded-2xl overflow-hidden bg-peach-100 border border-orange-100 h-60 sm:h-64">
+                        <img id="detail-pet-img" src="" alt="Pet Photo" class="w-full h-full object-cover">
+                        <span class="absolute bottom-3 left-3 bg-slate-900/75 backdrop-blur-xs text-white text-xs font-bold px-3 py-1 rounded-lg">
+                            <i class="fa-solid fa-camera text-orange-400 mr-1"></i> Photo Profile
+                        </span>
+                    </div>
+
+                    <!-- Pet Video Player -->
+                    <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 h-60 sm:h-64">
+                        <video id="detail-pet-video" class="w-full h-full object-cover" controls muted loop playsinline>
+                            Your browser does not support HTML5 video.
+                        </video>
+                        <span class="absolute top-3 left-3 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-lg shadow pointer-events-none">
+                            <i class="fa-solid fa-video mr-1"></i> Live Video Clip
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Summary Bio -->
+                <div class="bg-peach-50 border border-orange-200/80 rounded-2xl p-4">
+                    <p id="detail-pet-bio" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Detailed Attributes Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Physical & Care Specifications -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+                        <h4 class="font-display font-extrabold text-base text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                            <i class="fa-solid fa-paw text-brand-500"></i> Pet Specifications & Diet
+                        </h4>
+                        <div class="grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs sm:text-sm">
+                            <div><span class="text-slate-400 block text-xs">Breed</span><strong id="detail-breed" class="text-slate-800"></strong></div>
+                            <div><span class="text-slate-400 block text-xs">Age & Stage</span><strong id="detail-age" class="text-slate-800"></strong></div>
+                            <div><span class="text-slate-400 block text-xs">Color / Markings</span><strong id="detail-color" class="text-slate-800"></strong></div>
+                            <div><span class="text-slate-400 block text-xs">Weight</span><strong id="detail-weight" class="text-slate-800"></strong></div>
+                            <div class="col-span-2"><span class="text-slate-400 block text-xs">Food Style</span><strong id="detail-food-style" class="text-slate-800"></strong></div>
+                            <div class="col-span-2"><span class="text-slate-400 block text-xs">Food Quantity</span><strong id="detail-food-qty" class="text-slate-800"></strong></div>
+                            <div class="col-span-2"><span class="text-slate-400 block text-xs">Maintenance Level</span><strong id="detail-maintenance" class="text-slate-800"></strong></div>
+                            <div class="col-span-2"><span class="text-slate-400 block text-xs">Training & Temperament</span><strong id="detail-training" class="text-slate-800"></strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Certificates & Owner Details -->
+                    <div class="space-y-4">
+                        <!-- Disability & Disease / Medical History -->
+                        <div id="detail-medical-card" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+                            <h4 class="font-display font-extrabold text-base text-amber-950 flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-notes-medical text-brand-600"></i> Disability & Disease / Medical History
+                            </h4>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span id="detail-medical-badge" class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                                    No Known Disability or Disease
+                                </span>
+                            </div>
+                            <p id="detail-disability-disease" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Health & Legal Certificates -->
+                        <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5">
+                            <h4 class="font-display font-extrabold text-base text-emerald-950 flex items-center gap-2 mb-3">
+                                <i class="fa-solid fa-certificate text-emerald-600"></i> Certificates & Legal Status
+                            </h4>
+                            <div id="detail-certificates" class="flex flex-wrap gap-2">
+                                <!-- Certificate badges injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Owner / Lister Information -->
+                        <div class="bg-orange-50/70 border border-orange-200 rounded-2xl p-5 space-y-2.5">
+                            <h4 class="font-display font-extrabold text-base text-slate-900 flex items-center gap-2 border-b border-orange-200/60 pb-2">
+                                <i class="fa-solid fa-user-check text-brand-600"></i> Owner / Caregiver Details
+                            </h4>
+                            <div class="text-xs sm:text-sm space-y-1.5">
+                                <p class="flex justify-between"><span class="text-slate-500">Owner Name:</span> <strong id="detail-owner-name" class="text-slate-900"></strong></p>
+                                <p class="flex justify-between"><span class="text-slate-500">Lister Type:</span> <strong id="detail-owner-type" class="text-brand-700"></strong></p>
+                                <p class="flex justify-between"><span class="text-slate-500">Contact Phone:</span> <strong id="detail-owner-phone" class="text-slate-900 font-mono"></strong></p>
+                                <p class="flex justify-between"><span class="text-slate-500">Owner Email:</span> <strong id="detail-owner-email" class="text-slate-900"></strong></p>
+                                <p class="flex justify-between"><span class="text-slate-500">Location:</span> <strong id="detail-owner-city" class="text-slate-900"></strong></p>
+                                <div class="pt-1.5 border-t border-orange-200/60">
+                                    <span class="text-slate-500 text-xs block">Rehoming Note:</span>
+                                    <p id="detail-rehome-reason" class="text-xs text-slate-700 italic mt-0.5"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Action -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                <p class="text-xs text-slate-500">Ready to welcome <strong id="detail-footer-name" class="text-slate-800">this pet</strong> into your family?</p>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button id="detail-close-secondary" type="button" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition cursor-pointer">
+                        Close
+                    </button>
+                    <button id="detail-adopt-btn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-md transition cursor-pointer">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Adopt Now</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. LOGIN / SIGN IN MODAL (BARKET LISTER STYLE) ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-orange-100 my-auto">
+            <!-- Top Orange Header -->
+            <div class="bg-gradient-to-r from-brand-500 to-brand-600 text-white p-6 relative">
+                <button id="close-auth-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-xl mb-3">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl">Find Your Buddy Portal</h3>
+                <p id="auth-subtitle" class="text-orange-100 text-xs mt-1">Sign in to list a pet for adoption or manage your applications.</p>
+            </div>
+
+            <!-- Tabs: Sign In vs Create Account -->
+            <div class="grid grid-cols-2 border-b border-orange-100 bg-peach-50">
+                <button id="tab-login" type="button" class="py-3 text-sm font-extrabold text-brand-600 border-b-2 border-brand-500 bg-white transition cursor-pointer">
+                    Sign In
+                </button>
+                <button id="tab-signup" type="button" class="py-3 text-sm font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                    Sign Up / Register
+                </button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="login-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email or Mobile Number *</label>
+                    <input type="text" id="login-identifier" required placeholder="e.g., priya@findyourbuddy.in or 9876543210" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password *</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <p id="login-error" class="hidden text-xs font-semibold text-red-600"></p>
+                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                    Sign In to Continue
+                </button>
+
+                <!-- Quick 1-Click Demo Login -->
+                <div class="pt-2 border-t border-slate-100 text-center">
+                    <button id="demo-login-btn" type="button" class="w-full bg-orange-50 hover:bg-orange-100 text-brand-700 border border-orange-200 font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+                        <i class="fa-solid fa-bolt mr-1"></i> Instant Demo Login (Priya Nair — Pet Lister)
+                    </button>
+                </div>
+            </form>
+
+            <!-- Sign Up Form (Hidden by default) -->
+            <form id="signup-form" class="hidden p-6 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Full Name *</label>
+                    <input type="text" id="signup-name" required placeholder="e.g., Arjun Mehta" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Email *</label>
+                        <input type="email" id="signup-email" required placeholder="arjun@mail.com" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Phone (10-digit) *</label>
+                        <input type="tel" id="signup-phone" maxlength="10" required placeholder="9876543210" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">City *</label>
+                        <input type="text" id="signup-city" required placeholder="Coimbatore" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Account Role</label>
+                        <select id="signup-role" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="Pet Lister">Pet Owner / Lister</option>
+                            <option value="Animal Shelter">Shelter / NGO</option>
+                            <option value="Adopter">Adopter</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Create Password *</label>
+                    <input type="password" id="signup-password" required placeholder="Minimum 6 characters" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <p id="signup-error" class="hidden text-xs font-semibold text-red-600"></p>
+                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl shadow-md transition cursor-pointer">
+                    Create Account & Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 3. "+ ADD PET FOR ADOPTION" LEGAL & VET FORM MODAL ==================== -->
+    <div id="add-pet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-orange-100 my-auto max-h-[92vh] flex flex-col">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-brand-600 to-amber-600 text-white px-6 py-5 flex items-center justify-between shrink-0">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-200">Rehome a Companion</span>
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl">List a Pet for Adoption</h3>
+                </div>
+                <button id="close-add-pet-modal" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Form -->
+            <form id="add-pet-form" novalidate class="p-5 sm:p-7 overflow-y-auto space-y-6">
+                <!-- Section A: Pet Identity & Physical Details -->
+                <div>
+                    <h4 class="font-display font-extrabold text-base text-slate-900 flex items-center gap-2 border-b border-orange-100 pb-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-brand-500 text-white text-xs flex items-center justify-center">1</span>
+                        Pet Identity & Physical Profile
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Pet Name *</label>
+                            <input type="text" id="new-pet-name" placeholder="e.g., Coco" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+                            <select id="new-pet-type" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Dog">Dog</option>
+                                <option value="Cat">Cat</option>
+                                <option value="Love Bird">Love Bird</option>
+                                <option value="Parrot">Parrot</option>
+                                <option value="Cockatiel">Cockatiel (Cocktail)</option>
+                                <option value="Rabbit">Rabbit</option>
+                                <option value="Hamster">Hamster</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Breed / Variety *</label>
+                            <input type="text" id="new-pet-breed" placeholder="e.g., Lutino Cockatiel" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Age (Text) *</label>
+                            <input type="text" id="new-pet-age" placeholder="e.g., 1.5 Years" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Age Group *</label>
+                            <select id="new-pet-age-cat" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Baby/Young">Baby / Young</option>
+                                <option value="Adult">Adult</option>
+                                <option value="Senior">Senior</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Gender *</label>
+                            <select id="new-pet-gender" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Pair (Male & Female)">Pair (Male & Female)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Color / Plumage *</label>
+                            <input type="text" id="new-pet-color" placeholder="e.g., Yellow & Grey" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Weight *</label>
+                            <input type="text" id="new-pet-weight" placeholder="e.g., 95 g or 12 kg" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Photo URL (Optional)</label>
+                            <input type="url" id="new-pet-img" placeholder="Auto-filled by species if blank" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section B: Diet, Maintenance & Training -->
+                <div>
+                    <h4 class="font-display font-extrabold text-base text-slate-900 flex items-center gap-2 border-b border-orange-100 pb-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-brand-500 text-white text-xs flex items-center justify-center">2</span>
+                        Diet, Maintenance & Training Details
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Food Style *</label>
+                            <input type="text" id="new-pet-food-style" placeholder="e.g., Millet seeds, sprouted pulses & greens" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Food Quantity & Frequency *</label>
+                            <input type="text" id="new-pet-food-qty" placeholder="e.g., 2 tbsp seed mix twice daily" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Maintenance Level *</label>
+                            <input type="text" id="new-pet-maintenance" placeholder="e.g., Low — Daily cage tray clean & fresh water" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Training & Behavior *</label>
+                            <input type="text" id="new-pet-training" placeholder="e.g., Hand-tamed, whistles tunes, friendly" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Pet Bio & Personality *</label>
+                            <textarea id="new-pet-bio" rows="2" placeholder="Describe their personality, favorite toys, and ideal home..." class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2 text-sm"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section C: Vaccination, Certificates & Mandatory Legal Declarations -->
+                <div class="bg-orange-50/90 border border-orange-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <h4 class="font-display font-extrabold text-base text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">3</span>
+                        Disability, Disease, Vaccination & Legal Declarations
+                    </h4>
+
+                    <!-- Dedicated Disability & Disease Subsection -->
+                    <div class="bg-white rounded-xl p-4 border border-orange-200 space-y-3">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-notes-medical"></i> Disability & Disease Disclosure *
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Medical / Special Needs Status *</label>
+                                <select id="new-pet-medical-status" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                    <option value="None">None — Healthy & Active</option>
+                                    <option value="Disability">Has Physical Disability / Special Needs</option>
+                                    <option value="Disease">Has Chronic / Manageable Disease</option>
+                                    <option value="Recovering">Both / Under Medical Recovery</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Disability / Disease Details *</label>
+                                <input type="text" id="new-pet-disability-disease" value="None (Healthy & Active)" placeholder="Specify disability, chronic illness, allergies, or 'None'" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Vaccination / Vet Check Status *</label>
+                            <select id="new-pet-vax-status" class="w-full bg-white border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Fully Vaccinated & Certified">Fully Vaccinated & Certified</option>
+                                <option value="Avian / Exotic Vet Health Certified">Avian / Exotic Vet Health Certified</option>
+                                <option value="Partially Vaccinated (Booster Due)">Partially Vaccinated (Booster Due)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Certificate / Microchip / Ring ID</label>
+                            <input type="text" id="new-pet-cert-id" placeholder="e.g., VET-2026-8841 or Closed Leg Ring" class="w-full bg-white border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Health Certificates Checkboxes -->
+                    <div class="flex flex-wrap gap-4 pt-1 text-xs font-semibold text-slate-700">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="cert-vax" checked class="w-4 h-4 accent-brand-600 rounded">
+                            <span>Vaccination / Vet Health Card</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="cert-deworm" checked class="w-4 h-4 accent-brand-600 rounded">
+                            <span>Deworming & Parasite Free</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="cert-fitness" class="w-4 h-4 accent-brand-600 rounded">
+                            <span>Sterilized / Spayed / Neutered</span>
+                        </label>
+                    </div>
+
+                    <!-- Mandatory Legal Questions -->
+                    <div class="bg-white rounded-xl p-4 border border-orange-200 space-y-3">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">Mandatory Legal & Ethical Compliance *</p>
+
+                        <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="legal-ownership" class="mt-0.5 w-4 h-4 accent-brand-600 rounded shrink-0">
+                            <span><strong>Rightful Ownership:</strong> I legally own this pet (or represent an authorized shelter) and have full legal right to transfer care to an adopter.</span>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="legal-wildlife" class="mt-0.5 w-4 h-4 accent-brand-600 rounded shrink-0">
+                            <span><strong>Wildlife Protection Act Compliance:</strong> I confirm this animal is NOT a prohibited indigenous wild species (e.g., native Indian parakeets/munias) and is a legally permitted domestic or captive-bred exotic companion.</span>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="legal-health-truth" class="mt-0.5 w-4 h-4 accent-brand-600 rounded shrink-0">
+                            <span><strong>Truthful Medical, Disability & Disease Disclosure:</strong> All vaccination dates, physical disabilities, chronic diseases, allergies, and medical needs have been disclosed honestly without concealment.</span>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="legal-non-commercial" class="mt-0.5 w-4 h-4 accent-brand-600 rounded shrink-0">
+                            <span><strong>Ethical Non-Commercial Adoption:</strong> This listing is strictly for compassionate adoption and not for commercial backyard breeding or illegal wildlife trade.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section D: Owner / Lister Contact Info -->
+                <div>
+                    <h4 class="font-display font-extrabold text-base text-slate-900 flex items-center gap-2 border-b border-orange-100 pb-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-brand-500 text-white text-xs flex items-center justify-center">4</span>
+                        Owner / Lister Contact Information
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Owner / Lister Name *</label>
+                            <input type="text" id="new-owner-name" placeholder="Your full name" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Contact Phone (10-digit) *</label>
+                            <input type="tel" id="new-owner-phone" maxlength="10" placeholder="9876543210" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Owner Email *</label>
+                            <input type="email" id="new-owner-email" placeholder="owner@example.com" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">City & Area *</label>
+                            <input type="text" id="new-owner-city" placeholder="e.g., RS Puram, Coimbatore" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Reason for Rehoming *</label>
+                            <input type="text" id="new-rehome-reason" placeholder="e.g., Relocating abroad for work / Foster rescue ready for permanent home" class="w-full bg-peach-50 border border-orange-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Error Banner -->
+                <div id="add-pet-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl"></div>
+
+                <!-- Submit Bar --><div class="flex flex-col sm:flex-row justify-end gap-3 pt-2 border-t border-slate-100">
+                    <button id="cancel-add-pet" type="button" class="px-6 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold text-sm px-7 py-3 rounded-xl shadow-lg shadow-orange-500/25 transition cursor-pointer">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Publish Verified Pet Listing</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 4. CONFIRMATION TOAST / MODAL ==================== -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border border-orange-100">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="success-modal-title" class="font-display font-extrabold text-2xl text-slate-900 mb-2">Application Submitted!</h3>
+            <p id="success-modal-body" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+            <div id="success-modal-box" class="bg-peach-50 rounded-2xl p-4 text-left text-xs text-slate-700 space-y-1.5 mb-6 border border-orange-200"></div>
+            <button id="close-success-modal" type="button" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl transition cursor-pointer">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl text-white">Find Your <span class="text-brand-400">Buddy</span></span>
+                        <p class="text-xs text-slate-400">Dogs • Cats • Love Birds • Parrots • Cockatiels • Rabbits • Hamsters</p>
+                    </div>
+                </div>
+                <div class="text-xs text-slate-400 space-y-1 md:text-right">
+                    <p><i class="fa-solid fa-location-dot text-brand-400 mr-1"></i> Race Course Road, Coimbatore, Tamil Nadu</p>
+                    <p><i class="fa-solid fa-envelope text-brand-400 mr-1"></i> support@findyourbuddy.in | +91 98430 12345</p>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>&copy; 2026 Find Your Buddy Ethical Adoption Network. All listings verified under animal welfare guidelines.</p>
+                <p>Inspired by Barket Pet Adoption Portal</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /**
+         * DEFAULT VIDEO & FALLBACK IMAGES PER SPECIES
+         */
+        const categoryDefaults = {
+            'Dog': {
+                img: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80',
+                video: 'https://assets.mixkit.co/videos/preview/mixkit-golden-retriever-dog-running-in-the-park-42396-large.mp4'
+            },
+            'Cat': {
+                img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80',
+                video: 'https://assets.mixkit.co/videos/preview/mixkit-cute-cat-playing-with-a-toy-43572-large.mp4'
+            },
+            'Love Bird': {
+                img: 'https://images.unsplash.com/photo-1522858547137-f1dcec554f55?auto=format&fit=crop&w=800&q=80',
+                video: 'https://assets.mixkit.co/videos/preview/mixkit-two-lovebirds-perched-on-a-branch-43758-large.mp4'
+            },
+            'Parrot': {
+                img: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80',
+                video: 'https://assets.mixkit.co/videos/preview/mixkit-colorful-macaw-parrot-perched-on-a-branch-43753-large.mp4'
+            },
+            'Cockatiel': {
+                img: 'https://images.unsplash.com/photo-1612024782955-49fae79e42bb?auto=format&fit=crop&w=800&q=80',
+                video: 'https://assets.mixkit.co/videos/preview/mixkit-cockatiel-bird-sitting-on-a-perch-43760-large.mp4'
+            },
+            'Rabbit': {
+                img: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80',
+                video: 'https://assets.mixkit.co/videos/preview/mixkit-white-rabbit-eating-grass-in-a-meadow-43749-large.mp4'
+            },
+            'Hamster': {
+                img: 'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=800&q=80',
+                video: 'https://assets.mixkit.co/videos/preview/mixkit-hamster-eating-a-seed-43751-large.mp4'
+            }
+        };
+
+        /**
+         * INITIAL COMPREHENSIVE PET DATASET (Covering all 7 categories)
+         */
+        const initialPetsData = [
+            {
+                id: 'pet-1',
+                name: 'Bruno',
+                type: 'Dog',
+                breed: 'Golden Retriever',
+                ageText: '1 Year',
+                ageCategory: 'Baby/Young',
+                gender: 'Male',
+                color: 'Warm Honey Gold',
+                weight: '24 kg',
+                foodStyle: 'Grain-free dry kibble, boiled chicken & pumpkin mash',
+                foodQuantity: '300g twice daily (Morning & Evening)',
+                maintenance: 'Moderate — Weekly brushing & 45-min daily walk',
+                training: 'House-trained, knows Sit, Stay, Paw & Leash walking',
+                hasSpecialNeeds: false,
+                disabilityAndDisease: 'None (Healthy & Active) — Normal hip & joint mobility, no allergies or chronic illnesses.',
+                certificates: ['7-in-1 DHPPi Vaccinated', 'Anti-Rabies Certified', 'Dewormed', 'Microchipped'],
+                imgUrl: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-golden-retriever-dog-running-in-the-park-42396-large.mp4',
+                bio: 'Affectionate, gentle Golden Retriever who loves children, squeaky balls, and evening park strolls.',
+                ownerName: 'Rohan Deshmukh',
+                ownerType: 'Individual Owner',
+                ownerPhone: '9843122011',
+                ownerEmail: 'rohan.deshmukh@example.com',
+                ownerCity: 'RS Puram, Coimbatore',
+                rehomeReason: 'Relocating internationally for a 3-year work assignment.'
+            },
+            {
+                id: 'pet-2',
+                name: 'Misty',
+                type: 'Cat',
+                breed: 'Persian Calico Mix',
+                ageText: '8 Months',
+                ageCategory: 'Baby/Young',
+                gender: 'Female',
+                color: 'Cream, Ginger & Charcoal',
+                weight: '3.4 kg',
+                foodStyle: 'Salmon wet gravy pouches & indoor hairball-control kibble',
+                foodQuantity: '75g wet food + 40g dry kibble daily',
+                maintenance: 'Moderate — Coat combing every 2 days & clean litter box',
+                training: '100% Litter-box trained & scratching-post habituated',
+                hasSpecialNeeds: false,
+                disabilityAndDisease: 'None (Healthy & Active) — Clear eyes, FIV/FeLV negative, no skin or respiratory conditions.',
+                certificates: ['Tricat FVRCP Vaccinated', 'Rabies Shot Done', 'Dewormed', 'Vet Fitness Card'],
+                imgUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cute-cat-playing-with-a-toy-43572-large.mp4',
+                bio: 'Sweet, purring lap-cat who adores feather wands and sunny balcony naps.',
+                ownerName: 'Meenakshi Sundaram',
+                ownerType: 'Foster Caregiver',
+                ownerPhone: '9894055120',
+                ownerEmail: 'meenakshi.foster@example.com',
+                ownerCity: 'Peelamedu, Coimbatore',
+                rehomeReason: 'Rescued kitten now fully vaccinated and ready for a permanent indoor family.'
+            },
+            {
+                id: 'pet-3',
+                name: 'Peach & Mango',
+                type: 'Love Bird',
+                breed: 'Peach-Faced African Lovebirds (Bonded Pair)',
+                ageText: '1.2 Years',
+                ageCategory: 'Baby/Young',
+                gender: 'Pair (Male & Female)',
+                color: 'Vibrant Lime Green & Coral Peach',
+                weight: '52 g each',
+                foodStyle: 'Foxtail millet, canary seed mix, sprouted moong & spinach leaves',
+                foodQuantity: '2 tablespoons seed mix + fresh greens daily',
+                maintenance: 'Low — Daily water change, cuttlebone & spacious flight cage',
+                training: 'Finger-perch trained, cheerful chirpers, bonded pair',
+                hasSpecialNeeds: false,
+                disabilityAndDisease: 'None (Healthy & Active) — Full plumage, strong flight feathers, negative for psittacosis.',
+                certificates: ['Captive-Bred Legal Certificate', 'Avian Vet Health Check', 'Parasite Treated'],
+                imgUrl: 'https://images.unsplash.com/photo-1522858547137-f1dcec554f55?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-two-lovebirds-perched-on-a-branch-43758-large.mp4',
+                bio: 'Inseparable bonded pair of colorful African Lovebirds that preen each other all day and bring joyful energy.',
+                ownerName: 'Deepak Krishnan',
+                ownerType: 'Certified Avian Hobbyist',
+                ownerPhone: '9443219876',
+                ownerEmail: 'deepak.birds@example.com',
+                ownerCity: 'Saravanampatti, Coimbatore',
+                rehomeReason: 'Downsizing home aviary; looking for a caring bird lover.'
+            },
+            {
+                id: 'pet-4',
+                name: 'Rio',
+                type: 'Parrot',
+                breed: 'Blue-and-Gold Macaw (Captive-Bred Exotic)',
+                ageText: '3 Years',
+                ageCategory: 'Adult',
+                gender: 'Male',
+                color: 'Turquoise Blue & Golden Yellow',
+                weight: '1.05 kg',
+                foodStyle: 'Organic parrot pellets, walnuts, papaya, apple & soaked almonds',
+                foodQuantity: '120g mixed pellets, nuts & fresh fruit daily',
+                maintenance: 'High — Daily out-of-cage playtime, enrichment toys & mist bath',
+                training: 'Hand-tamed, says "Hello Rio", steps up on arm cleanly',
+                hasSpecialNeeds: true,
+                disabilityAndDisease: 'Mild seasonal feather sensitivity — Needs weekly avian multivitamin drops & regular misting; no contagious diseases.',
+                certificates: ['PARIVESH / Exotic Registration', 'Avian Vet DNA & Health Card', 'Closed Leg Ring'],
+                imgUrl: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-colorful-macaw-parrot-perched-on-a-branch-43753-large.mp4',
+                bio: 'Intelligent, social exotic Macaw with full legal captive-bred documentation and a playful personality.',
+                ownerName: 'Vikramaditya Rao',
+                ownerType: 'Verified Individual',
+                ownerPhone: '9842277890',
+                ownerEmail: 'vikram.rao@example.com',
+                ownerCity: 'Race Course, Coimbatore',
+                rehomeReason: 'Seeking an experienced avian home with ample daytime interaction.'
+            },
+            {
+                id: 'pet-5',
+                name: 'Sunny',
+                type: 'Cockatiel',
+                breed: 'Lutino Pearl Cockatiel (Cocktail)',
+                ageText: '1.5 Years',
+                ageCategory: 'Baby/Young',
+                gender: 'Male',
+                color: 'Soft Cream Yellow with Orange Cheeks',
+                weight: '92 g',
+                foodStyle: 'Cockatiel millet-oat mix, boiled corn, coriander & mineral block',
+                foodQuantity: '25g seed/pellet blend + fresh veggies daily',
+                maintenance: 'Low — Weekly tray wash, cuttlefish bone & gentle misting',
+                training: 'Hand-fed tame, loves shoulder rides & whistles melodies',
+                hasSpecialNeeds: false,
+                disabilityAndDisease: 'None (Healthy & Active) — Bright eyes, healthy crest and smooth respiratory breathing.',
+                certificates: ['Avian Vet Fitness Certificate', 'Legal Exotic Captive-Bred', 'Dewormed'],
+                imgUrl: 'https://images.unsplash.com/photo-1612024782955-49fae79e42bb?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cockatiel-bird-sitting-on-a-perch-43760-large.mp4',
+                bio: 'Affectionate Lutino Cockatiel who loves head scratches, whistling tunes, and sitting calmly on your shoulder.',
+                ownerName: 'Shruti Menon',
+                ownerType: 'Individual Owner',
+                ownerPhone: '9790123456',
+                ownerEmail: 'shruti.menon@example.com',
+                ownerCity: 'Saibaba Colony, Coimbatore',
+                rehomeReason: 'Moving to a hostel for postgraduate studies.'
+            },
+            {
+                id: 'pet-6',
+                name: 'Snowball',
+                type: 'Rabbit',
+                breed: 'Holland Lop Bunny',
+                ageText: '1 Year',
+                ageCategory: 'Baby/Young',
+                gender: 'Female',
+                color: 'Snow White with Light Caramel Ears',
+                weight: '1.6 kg',
+                foodStyle: 'Unlimited Timothy hay, high-fiber rabbit pellets & romaine lettuce',
+                foodQuantity: 'Unlimited hay + 1/4 cup pellets + 1 cup leafy greens',
+                maintenance: 'Low — Litter tray spot-clean daily & nail trim monthly',
+                training: 'Litter-box trained, comes when called for cilantro treats',
+                hasSpecialNeeds: false,
+                disabilityAndDisease: 'None (Healthy & Active) — Healthy incisors/molars (requires Timothy hay for dental wear), clean ears.',
+                certificates: ['Vet Health Checkup', 'Dewormed & Mite-Free', 'Spayed'],
+                imgUrl: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-white-rabbit-eating-grass-in-a-meadow-43749-large.mp4',
+                bio: 'Floppy-eared sweetheart who does joyful binkies on rugs and loves gentle forehead rubs.',
+                ownerName: 'Ananya Sharma',
+                ownerType: 'Individual Owner',
+                ownerPhone: '9843099887',
+                ownerEmail: 'ananya.sharma@example.com',
+                ownerCity: 'Vadavalli, Coimbatore',
+                rehomeReason: 'Family allergy requires finding a loving indoor home for Snowball.'
+            },
+            {
+                id: 'pet-7',
+                name: 'Nugget',
+                type: 'Hamster',
+                breed: 'Syrian Golden Teddy Hamster',
+                ageText: '6 Months',
+                ageCategory: 'Baby/Young',
+                gender: 'Male',
+                color: 'Golden Cinnamon & White Belly',
+                weight: '135 g',
+                foodStyle: 'Hamster lab blocks, sunflower seeds, oats & tiny broccoli florets',
+                foodQuantity: '1.5 tablespoons seed/pellet mix every evening',
+                maintenance: 'Very Low — Paper bedding spot-clean & silent exercise wheel',
+                training: 'Tame to palm-holding, active in evenings, clean burrower',
+                hasSpecialNeeds: false,
+                disabilityAndDisease: 'None (Healthy & Active) — Wet-tail free, clean fur coat, active night runner.',
+                certificates: ['Exotic Small-Pet Vet Check', 'Parasite-Free Certified'],
+                imgUrl: 'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hamster-eating-a-seed-43751-large.mp4',
+                bio: 'Adorable chubby-cheeked Syrian hamster who loves stuffing seeds in his pouches and running on his silent wheel.',
+                ownerName: 'Pranav Nair',
+                ownerType: 'Individual Owner',
+                ownerPhone: '9500112233',
+                ownerEmail: 'pranav.nair@example.com',
+                ownerCity: 'Gandhipuram, Coimbatore',
+                rehomeReason: 'Comes complete with 80cm glass habitat, wheel, and ceramic hideout.'
+            },
+            {
+                id: 'pet-8',
+                name: 'Charlie',
+                type: 'Dog',
+                breed: 'Beagle',
+                ageText: '4 Years',
+                ageCategory: 'Adult',
+                gender: 'Male',
+                color: 'Tricolor (Tan, Black & White)',
+                weight: '13.5 kg',
+                foodStyle: 'Adult dry kibble with curd rice & boiled carrots',
+                foodQuantity: '200g twice daily',
+                maintenance: 'Low — Short coat wipe-down & two 30-min walks daily',
+                training: 'Crate trained, friendly with other dogs & kids',
+                hasSpecialNeeds: true,
+                disabilityAndDisease: 'Mild left-hind leg limp from healed puppyhood fracture — Walks and plays happily; avoid high jumps.',
+                certificates: ['Annual Booster Vaccinated', 'Anti-Rabies Valid', 'Neutered'],
+                imgUrl: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-golden-retriever-dog-running-in-the-park-42396-large.mp4',
+                bio: 'Happy-go-lucky Beagle with soulful eyes and a wagging tail that never stops.',
+                ownerName: 'Coimbatore Paws Shelter',
+                ownerType: 'Registered Animal Shelter',
+                ownerPhone: '9843044556',
+                ownerEmail: 'adopt@cbepaws.org',
+                ownerCity: 'Singanallur, Coimbatore',
+                rehomeReason: 'Shelter rescue ready for a forever family.'
+            },
+            {
+                id: 'pet-9',
+                name: 'Luna',
+                type: 'Cat',
+                breed: 'Russian Blue Shorthair',
+                ageText: '7 Years',
+                ageCategory: 'Senior',
+                gender: 'Female',
+                color: 'Silvery Slate Blue',
+                weight: '4.1 kg',
+                foodStyle: 'Senior renal-support wet pate & indoor dry kibble',
+                foodQuantity: '85g wet food split into two meals',
+                maintenance: 'Low — Calm indoor senior who sleeps 16 hours a day',
+                training: 'Litter trained, quiet, gentle & affectionate',
+                hasSpecialNeeds: true,
+                disabilityAndDisease: 'Early Stage-1 Senior Kidney Support & Partial Left-Eye Vision — Managed easily with renal diet; no daily pills needed.',
+                certificates: ['Senior Bloodwork Clear', 'FVRCP & Rabies Vaccinated', 'Spayed'],
+                imgUrl: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cute-cat-playing-with-a-toy-43572-large.mp4',
+                bio: 'Velvety-soft senior lady seeking a peaceful home for quiet cuddles and window watching.',
+                ownerName: 'Dr. Kavitha Iyer',
+                ownerType: 'Foster Caregiver',
+                ownerPhone: '9842166778',
+                ownerEmail: 'dr.kavitha@example.com',
+                ownerCity: 'Avinashi Road, Coimbatore',
+                rehomeReason: 'Former owner passed away; fostered and health-cleared.'
+            },
+            {
+                id: 'pet-10',
+                name: 'Kiwi',
+                type: 'Cockatiel',
+                breed: 'Grey Pied Cockatiel (Cocktail)',
+                ageText: '3 Years',
+                ageCategory: 'Adult',
+                gender: 'Female',
+                color: 'Charcoal Grey, White & Yellow Crest',
+                weight: '96 g',
+                foodStyle: 'ZuPreem fruit pellets, millet sprays & steamed sweetcorn',
+                foodQuantity: '25g daily + fresh water',
+                maintenance: 'Low — Calm temperament, enjoys gentle mist baths',
+                training: 'Step-up trained, loves sitting near desks during work',
+                hasSpecialNeeds: false,
+                disabilityAndDisease: 'None (Healthy & Active) — No wing or foot disabilities, normal appetite and droppings.',
+                certificates: ['Avian Vet Check Certified', 'Legal Captive-Bred Exotic'],
+                imgUrl: 'https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cockatiel-bird-sitting-on-a-perch-43760-large.mp4',
+                bio: 'Sweet, observant Cockatiel who chirps softly when you enter the room.',
+                ownerName: 'Suresh Babu',
+                ownerType: 'Individual Owner',
+                ownerPhone: '9944556677',
+                ownerEmail: 'suresh.avian@example.com',
+                ownerCity: 'Kovaipudur, Coimbatore',
+                rehomeReason: 'Looking for a loving home where she gets plenty of company.'
+            }
+        ];
+
+        // Load saved custom pets & user session from localStorage
+        let petsData = [];
+        try {
+            const savedCustomPets = JSON.parse(localStorage.getItem('findyourbuddy_custom_pets') || '[]');
+            petsData = [...savedCustomPets, ...initialPetsData];
+        } catch (e) {
+            petsData = [...initialPetsData];
+        }
+
+        let currentUser = null;
+        try {
+            currentUser = JSON.parse(localStorage.getItem('findyourbuddy_user') || 'null');
+        } catch (e) {
+            currentUser = null;
+        }
+
+        // Core DOM References
+        const petsGrid = document.getElementById('pets-grid');
+        const emptyState = document.getElementById('empty-state');
+        const resultsCount = document.getElementById('results-count');
+        const filterType = document.getElementById('filter-type');
+        const filterAge = document.getElementById('filter-age');
+        const filterSearch = document.getElementById('filter-search');
+        const petSelectDropdown = document.getElementById('pet-select');
+
+        /**
+         * AUTHENTICATION UI & SESSION MANAGEMENT
+         */
+        const authModal = document.getElementById('auth-modal');
+        const navLoginBtn = document.getElementById('nav-login-btn');
+        const navUserBadge = document.getElementById('nav-user-badge');
+        const navUserName = document.getElementById('nav-user-name');
+        const navUserRole = document.getElementById('nav-user-role');
+        const navUserAvatar = document.getElementById('nav-user-avatar');
+        let pendingActionAfterLogin = null;
+
+        function updateAuthUI() {
+            if (currentUser) {
+                navLoginBtn.classList.add('hidden');
+                navUserBadge.classList.remove('hidden');
+                navUserBadge.classList.add('flex');
+                navUserName.textContent = currentUser.name;
+                navUserRole.textContent = currentUser.role || 'Pet Lister';
+                navUserAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+            } else {
+                navLoginBtn.classList.remove('hidden');
+                navUserBadge.classList.add('hidden');
+                navUserBadge.classList.remove('flex');
+            }
+        }
+
+        function openAuthModal(promptMsg = null) {
+            if (promptMsg) {
+                document.getElementById('auth-subtitle').textContent = promptMsg;
+            } else {
+                document.getElementById('auth-subtitle').textContent = 'Sign in to list a pet for adoption or manage your applications.';
+            }
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            authModal.classList.add('hidden');
+            authModal.classList.remove('flex');
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('signup-error').classList.add('hidden');
+        }
+
+        function completeLogin(userObj) {
+            currentUser = userObj;
+            localStorage.setItem('findyourbuddy_user', JSON.stringify(currentUser));
+            updateAuthUI();
+            closeAuthModal();
+
+            if (pendingActionAfterLogin === 'add-pet') {
+                pendingActionAfterLogin = null;
+                openAddPetModal();
+            }
+        }
+
+        // Auth Modal Tab Switching
+        const tabLogin = document.getElementById('tab-login');
+        const tabSignup = document.getElementById('tab-signup');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.className = 'py-3 text-sm font-extrabold text-brand-600 border-b-2 border-brand-500 bg-white transition cursor-pointer';
+            tabSignup.className = 'py-3 text-sm font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer';
+            loginForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+        });
+
+        tabSignup.addEventListener('click', () => {
+            tabSignup.className = 'py-3 text-sm font-extrabold text-brand-600 border-b-2 border-brand-500 bg-white transition cursor-pointer';
+            tabLogin.className = 'py-3 text-sm font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer';
+            signupForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const idVal = document.getElementById('login-identifier').value.trim();
+            const passVal = document.getElementById('login-password').value.trim();
+            const errEl = document.getElementById('login-error');
+
+            if (!idVal || passVal.length < 4) {
+                errEl.textContent = 'Please enter your email/phone and a valid password (min 4 characters).';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            const derivedName = idVal.includes('@') ? idVal.split('@')[0] : 'Find Your Buddy Member';
+            completeLogin({
+                name: derivedName.charAt(0).toUpperCase() + derivedName.slice(1),
+                email: idVal.includes('@') ? idVal : 'member@findyourbuddy.in',
+                phone: /^\d{10}$/.test(idVal) ? idVal : '9876543210',
+                city: 'Coimbatore',
+                role: 'Pet Lister'
+            });
+        });
+
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const phone = document.getElementById('signup-phone').value.replace(/\D/g, '');
+            const city = document.getElementById('signup-city').value.trim();
+            const role = document.getElementById('signup-role').value;
+            const pass = document.getElementById('signup-password').value.trim();
+            const errEl = document.getElementById('signup-error');
+
+            if (name.length < 2 || !email.includes('@') || phone.length !== 10 || !city || pass.length < 6) {
+                errEl.textContent = 'Please fill all fields accurately (10-digit phone & min 6-char password).';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            completeLogin({ name, email, phone, city, role });
+        });
+
+        document.getElementById('demo-login-btn').addEventListener('click', () => {
+            completeLogin({
+                name: 'Priya Nair',
+                email: 'priya.nair@findyourbuddy.in',
+                phone: '9843055443',
+                city: 'RS Puram, Coimbatore',
+                role: 'Verified Pet Lister'
+            });
+        });
+
+        navLoginBtn.addEventListener('click', () => openAuthModal());
+        document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+        document.getElementById('nav-logout-btn').addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('findyourbuddy_user');
+            updateAuthUI();
+        });
+
+        /**
+         * RENDER PET CARDS (Clicking image opens Pet Full Profile & Video Modal)
+         */
+        function populatePetDropdown() {
+            petSelectDropdown.innerHTML = '<option value="">-- Choose a Pet --</option>';
+            petsData.forEach(pet => {
+                const option = document.createElement('option');
+                option.value = `${pet.name} (${pet.type} - ${pet.breed})`;
+                option.textContent = `${pet.name} — ${pet.breed} (${pet.type}, ${pet.ageText})`;
+                petSelectDropdown.appendChild(option);
+            });
+        }
+
+        function renderPets(list) {
+            petsGrid.innerHTML = '';
+
+            if (list.length === 0) {
+                petsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                resultsCount.textContent = 'Showing 0 pets';
+                return;
+            }
+
+            petsGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            resultsCount.textContent = `Showing ${list.length} of ${petsData.length} pets`;
+
+            list.forEach(pet => {
+                const card = document.createElement('article');
+                card.className = 'group bg-white rounded-3xl border border-orange-100 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col';
+
+                const fallbackImg = categoryDefaults[pet.type]?.img || 'https://placehold.co/600x450/FFEDD5/EA580C?text=Find+Your+Buddy';
+
+                card.innerHTML = `
+                    <!-- Clickable Image Triggering Full Profile & Video Modal -->
+                    <div class="pet-img-trigger relative h-56 bg-peach-100 overflow-hidden cursor-pointer" data-pet-id="${pet.id}">
+                        <img 
+                            src="${pet.imgUrl}" 
+                            onerror="this.src='${fallbackImg}'"
+                            alt="${pet.name} - ${pet.breed}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <!-- Category Badge -->
+                        <span class="absolute top-3 left-3 bg-brand-500 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                            ${pet.type}
+                        </span>
+                        <!-- Video Available Indicator -->
+                        <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-play text-orange-400 text-[10px]"></i> Video & Info
+                        </span>
+                        <!-- Hover Overlay Prompt -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-white text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-expand text-orange-400"></i> Click to view video, certificates & owner info
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 group-hover:text-brand-600 transition-colors cursor-pointer pet-img-trigger" data-pet-id="${pet.id}">
+                                ${pet.name}
+                            </h3>
+                            <span class="text-xs font-bold bg-orange-50 text-brand-700 border border-orange-200 px-2.5 py-0.5 rounded-lg shrink-0">
+                                ${pet.ageText}
+                            </span>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 mb-3">${pet.breed} • ${pet.color}</p>
+
+                        <!-- Quick Tags -->
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md border border-emerald-200">
+                                <i class="fa-solid fa-shield-check mr-1"></i>${pet.certificates[0] || 'Vet Verified'}
+                            </span>
+                            ${pet.hasSpecialNeeds ? `
+                            <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-md border border-amber-200">
+                                <i class="fa-solid fa-notes-medical text-brand-500 mr-1"></i>Special Care / Medical Note
+                            </span>` : `
+                            <span class="text-[11px] font-medium bg-orange-50 text-brand-700 px-2.5 py-0.5 rounded-md border border-orange-200">
+                                <i class="fa-solid fa-heart-pulse mr-1"></i>Disability/Disease: None
+                            </span>`}
+                            <span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md">
+                                <i class="fa-solid fa-location-dot text-brand-500 mr-1"></i>${pet.ownerCity.split(',')[0]}
+                            </span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 mb-4 flex-1">
+                            ${pet.bio}
+                        </p>
+
+                        <!-- Bottom Actions -->
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-orange-50">
+                            <button 
+                                type="button" 
+                                data-pet-id="${pet.id}"
+                                class="pet-img-trigger bg-orange-50 hover:bg-orange-100 text-brand-700 font-bold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>Details & Video</span>
+                            </button>
+                            <button 
+                                type="button" 
+                                data-pet-value="${pet.name} (${pet.type} - ${pet.breed})"
+                                class="quick-adopt-btn bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-2.5 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-heart"></i>
+                                <span>Adopt</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                petsGrid.appendChild(card);
+            });
+
+            // Bind click event on Pet Images & "Details & Video" buttons
+            document.querySelectorAll('.pet-img-trigger').forEach(el => {
+                el.addEventListener('click', () => {
+                    const petId = el.getAttribute('data-pet-id');
+                    openPetDetailModal(petId);
+                });
+            });
+
+            // Bind quick adopt buttons
+            document.querySelectorAll('.quick-adopt-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectPetAndScrollToForm(btn.getAttribute('data-pet-value'));
+                });
+            });
+        }
+
+        function selectPetAndScrollToForm(petValue) {
+            petSelectDropdown.value = petValue;
+            document.getElementById('adoption-section').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('full-name').focus(), 450);
+        }
+
+        /**
+         * FULL PET PROFILE & VIDEO MODAL LOGIC
+         */
+        const petDetailModal = document.getElementById('pet-detail-modal');
+        const detailVideoEl = document.getElementById('detail-pet-video');
+        let activeModalPetValue = '';
+
+        function openPetDetailModal(petId) {
+            const pet = petsData.find(p => p.id === petId);
+            if (!pet) return;
+
+            const fallbackImg = categoryDefaults[pet.type]?.img || 'https://placehold.co/600x450/FFEDD5/EA580C?text=Find+Your+Buddy';
+            const fallbackVid = categoryDefaults[pet.type]?.video || categoryDefaults['Dog'].video;
+
+            document.getElementById('detail-category-badge').textContent = pet.type;
+            document.getElementById('detail-pet-name').textContent = `${pet.name} (${pet.gender})`;
+            document.getElementById('detail-footer-name').textContent = pet.name;
+
+            const imgEl = document.getElementById('detail-pet-img');
+            imgEl.src = pet.imgUrl;
+            imgEl.onerror = () => { imgEl.src = fallbackImg; };
+
+            detailVideoEl.src = pet.videoUrl || fallbackVid;
+            detailVideoEl.poster = pet.imgUrl;
+            detailVideoEl.load();
+
+            document.getElementById('detail-pet-bio').textContent = pet.bio;
+            document.getElementById('detail-breed').textContent = pet.breed;
+            document.getElementById('detail-age').textContent = `${pet.ageText} (${pet.ageCategory})`;
+            document.getElementById('detail-color').textContent = pet.color;
+            document.getElementById('detail-weight').textContent = pet.weight;
+            document.getElementById('detail-food-style').textContent = pet.foodStyle;
+            document.getElementById('detail-food-qty').textContent = pet.foodQuantity;
+            document.getElementById('detail-maintenance').textContent = pet.maintenance;
+            document.getElementById('detail-training').textContent = pet.training;
+
+            // Populate Disability & Disease / Medical History section
+            const medicalCard = document.getElementById('detail-medical-card');
+            const medicalBadge = document.getElementById('detail-medical-badge');
+            const medicalText = document.getElementById('detail-disability-disease');
+            const disabilityInfo = pet.disabilityAndDisease || 'None (Healthy & Active)';
+
+            if (pet.hasSpecialNeeds) {
+                medicalCard.className = 'bg-amber-50 border border-amber-300 rounded-2xl p-5';
+                medicalBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-amber-200 text-amber-950';
+                medicalBadge.innerHTML = '<i class="fa-solid fa-circle-exclamation text-brand-600"></i> Special Needs / Medical Condition Disclosed';
+            } else {
+                medicalCard.className = 'bg-emerald-50/50 border border-emerald-200 rounded-2xl p-5';
+                medicalBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+                medicalBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i> No Known Disability or Disease';
+            }
+            medicalText.textContent = disabilityInfo;
+
+            // Render certificates badges
+            const certContainer = document.getElementById('detail-certificates');
+            certContainer.innerHTML = '';
+            pet.certificates.forEach(cert => {
+                const badge = document.createElement('span');
+                badge.className = 'inline-flex items-center gap-1.5 bg-white text-emerald-800 border border-emerald-300 text-xs font-bold px-3 py-1.5 rounded-xl shadow-2xs';
+                badge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> ${cert}`;
+                certContainer.appendChild(badge);
+            });
+
+            // Owner info
+            document.getElementById('detail-owner-name').textContent = pet.ownerName;
+            document.getElementById('detail-owner-type').textContent = pet.ownerType;
+            document.getElementById('detail-owner-phone').textContent = `+91 ${pet.ownerPhone}`;
+            document.getElementById('detail-owner-email').textContent = pet.ownerEmail;
+            document.getElementById('detail-owner-city').textContent = pet.ownerCity;
+            document.getElementById('detail-rehome-reason').textContent = `"${pet.rehomeReason}"`;
+
+            activeModalPetValue = `${pet.name} (${pet.type} - ${pet.breed})`;
+
+            petDetailModal.classList.remove('hidden');
+            petDetailModal.classList.add('flex');
+        }
+
+        function closePetDetailModal() {
+            detailVideoEl.pause();
+            petDetailModal.classList.add('hidden');
+            petDetailModal.classList.remove('flex');
+        }
+
+        document.getElementById('close-detail-modal').addEventListener('click', closePetDetailModal);
+        document.getElementById('detail-close-secondary').addEventListener('click', closePetDetailModal);
+        document.getElementById('detail-adopt-btn').addEventListener('click', () => {
+            closePetDetailModal();
+            selectPetAndScrollToForm(activeModalPetValue);
+        });
+
+        /**
+         * FILTERING & CATEGORY PILLS LOGIC
+         */
+        const categoryPills = document.querySelectorAll('.cat-pill');
+
+        function syncCategoryPills(activeCat) {
+            categoryPills.forEach(pill => {
+                if (pill.getAttribute('data-cat') === activeCat) {
+                    pill.className = 'cat-pill active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-white shadow-sm transition cursor-pointer';
+                } else {
+                    pill.className = 'cat-pill shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-orange-200 hover:bg-orange-50 transition cursor-pointer';
+                }
+            });
+        }
+
+        function applyFilters() {
+            const selectedType = filterType.value;
+            const selectedAge = filterAge.value;
+            const query = filterSearch.value.trim().toLowerCase();
+
+            syncCategoryPills(selectedType);
+
+            const filtered = petsData.filter(pet => {
+                const matchesType = selectedType === 'all' || pet.type === selectedType;
+                const matchesAge = selectedAge === 'all' || pet.ageCategory === selectedAge;
+                // Allow searching "cocktail" for Cockatiel as well
+                const normalizedQuery = query === 'cocktail' || query === 'cocktails' ? 'cockatiel' : query;
+                const matchesQuery = !normalizedQuery ||
+                    pet.name.toLowerCase().includes(normalizedQuery) ||
+                    pet.type.toLowerCase().includes(normalizedQuery) ||
+                    pet.breed.toLowerCase().includes(normalizedQuery) ||
+                    pet.color.toLowerCase().includes(normalizedQuery) ||
+                    pet.ownerCity.toLowerCase().includes(normalizedQuery);
+
+                return matchesType && matchesAge && matchesQuery;
+            });
+
+            renderPets(filtered);
+        }categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterType.value = pill.getAttribute('data-cat');
+                applyFilters();
+            });
+        });
+
+        filterType.addEventListener('change', applyFilters);
+        filterAge.addEventListener('change', applyFilters);
+        filterSearch.addEventListener('input', applyFilters);
+
+        function resetFilters() {
+            filterType.value = 'all';
+            filterAge.value = 'all';
+            filterSearch.value = '';
+            applyFilters();
+        }
+        document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+        document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+
+        /**
+         * "+ ADD PET FOR ADOPTION" MODAL & LEGAL/VET FORM
+         */
+        const addPetModal = document.getElementById('add-pet-modal');
+        const addPetForm = document.getElementById('add-pet-form');
+
+        function handleAddPetTrigger() {
+            if (!currentUser) {
+                pendingActionAfterLogin = 'add-pet';
+                openAuthModal('Please Sign In or Register as a Pet Lister before adding a pet for adoption.');
+                return;
+            }
+            openAddPetModal();
+        }
+
+        function openAddPetModal() {
+            // Auto-fill owner details from logged-in user
+            if (currentUser) {
+                document.getElementById('new-owner-name').value = currentUser.name || '';
+                document.getElementById('new-owner-phone').value = currentUser.phone || '';
+                document.getElementById('new-owner-email').value = currentUser.email || '';
+                document.getElementById('new-owner-city').value = currentUser.city || '';
+            }
+            addPetModal.classList.remove('hidden');
+            addPetModal.classList.add('flex');
+        }
+
+        function closeAddPetModal() {
+            addPetModal.classList.add('hidden');
+            addPetModal.classList.remove('flex');
+            document.getElementById('add-pet-error').classList.add('hidden');
+        }
+
+        document.getElementById('nav-add-pet-btn').addEventListener('click', handleAddPetTrigger);
+        document.getElementById('hero-list-pet-btn').addEventListener('click', handleAddPetTrigger);
+        document.getElementById('banner-add-pet-btn').addEventListener('click', handleAddPetTrigger);
+        document.getElementById('close-add-pet-modal').addEventListener('click', closeAddPetModal);
+        document.getElementById('cancel-add-pet').addEventListener('click', closeAddPetModal);
+
+        // Auto-sync Disability & Disease text helper when status dropdown changes
+        document.getElementById('new-pet-medical-status').addEventListener('change', (e) => {
+            const detailInput = document.getElementById('new-pet-disability-disease');
+            if (e.target.value === 'None') {
+                detailInput.value = 'None (Healthy & Active)';
+            } else if (detailInput.value === 'None (Healthy & Active)') {
+                detailInput.value = '';
+                detailInput.focus();
+            }
+        });
+
+        addPetForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const errBox = document.getElementById('add-pet-error');
+
+            const name = document.getElementById('new-pet-name').value.trim();
+            const type = document.getElementById('new-pet-type').value;
+            const breed = document.getElementById('new-pet-breed').value.trim();
+            const ageText = document.getElementById('new-pet-age').value.trim();
+            const ageCategory = document.getElementById('new-pet-age-cat').value;
+            const gender = document.getElementById('new-pet-gender').value;
+            const color = document.getElementById('new-pet-color').value.trim();
+            const weight = document.getElementById('new-pet-weight').value.trim();
+            const customImg = document.getElementById('new-pet-img').value.trim();
+
+            const foodStyle = document.getElementById('new-pet-food-style').value.trim();
+            const foodQuantity = document.getElementById('new-pet-food-qty').value.trim();
+            const maintenance = document.getElementById('new-pet-maintenance').value.trim();
+            const training = document.getElementById('new-pet-training').value.trim();
+            const bio = document.getElementById('new-pet-bio').value.trim();
+
+            const medicalStatus = document.getElementById('new-pet-medical-status').value;
+            const disabilityAndDisease = document.getElementById('new-pet-disability-disease').value.trim();
+
+            const vaxStatus = document.getElementById('new-pet-vax-status').value;
+            const certId = document.getElementById('new-pet-cert-id').value.trim();
+
+            const ownerName = document.getElementById('new-owner-name').value.trim();
+            const ownerPhone = document.getElementById('new-owner-phone').value.replace(/\D/g, '');
+            const ownerEmail = document.getElementById('new-owner-email').value.trim();
+            const ownerCity = document.getElementById('new-owner-city').value.trim();
+            const rehomeReason = document.getElementById('new-rehome-reason').value.trim();
+
+            // Check legal checkboxes
+            const legal1 = document.getElementById('legal-ownership').checked;
+            const legal2 = document.getElementById('legal-wildlife').checked;
+            const legal3 = document.getElementById('legal-health-truth').checked;
+            const legal4 = document.getElementById('legal-non-commercial').checked;
+
+            if (!name || !breed || !ageText || !color || !weight || !foodStyle || !foodQuantity || !maintenance || !training || !bio || !disabilityAndDisease) {
+                errBox.textContent = 'Please complete all Pet Identity, Diet, Maintenance, Training, and Disability/Disease fields.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (!legal1 || !legal2 || !legal3 || !legal4) {
+                errBox.textContent = 'All 4 Legal, Wildlife Protection & Ethical Adoption declarations must be checked before publishing.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (!ownerName || ownerPhone.length !== 10 || !ownerEmail.includes('@') || !ownerCity || !rehomeReason) {
+                errBox.textContent = 'Please provide complete Owner Name, 10-digit Phone, Email, City, and Reason for Rehoming.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            // Build certificates array
+            const certificates = [vaxStatus];
+            if (document.getElementById('cert-vax').checked) certificates.push('Vaccination/Vet Card');
+            if (document.getElementById('cert-deworm').checked) certificates.push('Dewormed');
+            if (document.getElementById('cert-fitness').checked) certificates.push('Sterilized / Neutered');
+            if (certId) certificates.push(`ID: ${certId}`);
+
+            const newPet = {
+                id: 'pet-' + Date.now(),
+                name,
+                type,
+                breed,
+                ageText,
+                ageCategory,
+                gender,
+                color,
+                weight,
+                foodStyle,
+                foodQuantity,
+                maintenance,
+                training,
+                hasSpecialNeeds: medicalStatus !== 'None',
+                disabilityAndDisease,
+                certificates,
+                imgUrl: customImg || categoryDefaults[type].img,
+                videoUrl: categoryDefaults[type].video,
+                bio,
+                ownerName,
+                ownerType: currentUser?.role || 'Verified Lister',
+                ownerPhone,
+                ownerEmail,
+                ownerCity,
+                rehomeReason
+            };
+
+            // Save to state & localStorage
+            petsData.unshift(newPet);
+            const existingCustom = JSON.parse(localStorage.getItem('findyourbuddy_custom_pets') || '[]');
+            existingCustom.unshift(newPet);
+            localStorage.setItem('findyourbuddy_custom_pets', JSON.stringify(existingCustom));
+
+            populatePetDropdown();
+            resetFilters();
+            addPetForm.reset();
+            closeAddPetModal();
+
+            showSuccessModal(
+                'Pet Listed Successfully!',
+                `${newPet.name} (${newPet.type}) is now live on Find Your Buddy with verified legal and health declarations.`,
+                `
+                    <p><strong>Pet Name:</strong> ${newPet.name} (${newPet.breed})</p>
+                    <p><strong>Health Status:</strong> ${vaxStatus}</p>
+                    <p><strong>Listed By:</strong> ${newPet.ownerName} (${newPet.ownerCity})</p>
+                `
+            );
+        });
+
+        /**
+         * ADOPTION APPLICATION FORM VALIDATION
+         */
+        const adoptionForm = document.getElementById('adoption-form');
+        const reasonInput = document.getElementById('reason');
+        const charCounter = document.getElementById('char-counter');
+
+        reasonInput.addEventListener('input', () => {
+            const len = reasonInput.value.trim().length;
+            charCounter.textContent = `${len} / 20 min chars`;
+            charCounter.classList.toggle('text-emerald-600', len >= 20);
+        });
+
+        adoptionForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const petVal = petSelectDropdown.value.trim();
+            const fullName = document.getElementById('full-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phoneEl = document.getElementById('phone');
+            phoneEl.value = phoneEl.value.replace(/\D/g, '');
+            const phone = phoneEl.value;
+            const city = document.getElementById('adopter-city').value.trim();
+            const homeType = document.getElementById('home-type').value.trim();
+            const reason = reasonInput.value.trim();
+
+            const checks = [
+                { valid: !!petVal, errId: 'error-pet-select' },
+                { valid: fullName.length >= 3, errId: 'error-full-name' },
+                { valid: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), errId: 'error-email' },
+                { valid: /^\d{10}$/.test(phone), errId: 'error-phone' },
+                { valid: city.length >= 2, errId: 'error-adopter-city' },
+                { valid: !!homeType, errId: 'error-home-type' },
+                { valid: reason.length >= 20, errId: 'error-reason' }
+            ];
+
+            let allValid = true;
+            checks.forEach(item => {
+                const errEl = document.getElementById(item.errId);
+                if (!item.valid) {
+                    errEl.classList.remove('hidden');
+                    allValid = false;
+                } else {
+                    errEl.classList.add('hidden');
+                }
+            });
+
+            if (!allValid) return;
+
+            const refId = '#FYB-' + Math.floor(100000 + Math.random() * 900000);
+            adoptionForm.reset();
+            charCounter.textContent = '0 / 20 min chars';
+            charCounter.classList.remove('text-emerald-600');
+
+            showSuccessModal(
+                'Adoption Request Sent!',
+                'Thank you for choosing to adopt! Your application has been forwarded to the pet’s caregiver.',
+                `
+                    <p><strong>Reference ID:</strong> <span class="font-mono text-brand-600 font-bold">${refId}</span></p>
+                    <p><strong>Selected Pet:</strong> ${petVal}</p>
+                    <p><strong>Adopter:</strong> ${fullName} (+91 ${phone})</p>
+                    <p><strong>Residence:</strong> ${homeType}, ${city}</p>
+                `
+            );
+        });
+
+        /**
+         * SHARED SUCCESS MODAL
+         */
+        const successModal = document.getElementById('success-modal');
+        function showSuccessModal(title, body, detailsHtml) {
+            document.getElementById('success-modal-title').textContent = title;
+            document.getElementById('success-modal-body').textContent = body;
+            document.getElementById('success-modal-box').innerHTML = detailsHtml;
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+        }
+
+        document.getElementById('close-success-modal').addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        });
+
+        // Initial Boot
+        updateAuthUI();
+        populatePetDropdown();
+        renderPets(petsData);
+    </script>
+</body>
+</html>
